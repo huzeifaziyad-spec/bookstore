@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Add Book - Admin</title>
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; padding:20px; background:#f7f5f2}
+    .card{background:#fff;padding:20px;border-radius:8px;max-width:700px;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    label{display:block;margin-top:12px;font-weight:600}
+    input[type=text], input[type=number], textarea, select{width:100%;padding:10px;margin-top:6px;border:1px solid #ddd;border-radius:6px}
+    button{margin-top:12px;padding:10px 16px;border:0;background:#2b7a78;color:#fff;border-radius:6px;cursor:pointer}
+    .note{font-size:0.9em;color:#666;margin-top:8px}
+    .result{margin-top:12px;padding:10px;border-radius:6px}
+    .success{background:#e9f7ef;color:#175b2c}
+    .error{background:#fdecea;color:#6b1b1b}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Add a Book</h2>
+    <form id="addBookForm">
+      <label>Title<input type="text" name="title" required></label>
+      <label>Author<input type="text" name="author" required></label>
+      <label>Price<input type="number" name="price" step="0.01" required></label>
+      <label>Category<input type="text" name="category"></label>
+      <label>Stock<input type="number" name="quantity" required></label>
+      <label style="margin-top:8px"><input type="checkbox" name="is_featured"> Featured</label>
+      <label style="margin-top:4px"><input type="checkbox" name="is_newarrival"> New Arrival</label>
+      <label style="margin-top:4px"><input type="checkbox" name="is_bestseller"> Bestseller</label>
+      <label>Description<textarea name="description" rows="4"></textarea></label>
+      <label>Cover Image<input type="file" name="image" accept="image/*" required></label>
+      <div class="note">Image will be uploaded to the <code>assets/</code> folder and the DB will store its path.</div>
+      <button type="submit">Upload Book</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('addBookForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      result.textContent = '';
+      const fd = new FormData(form);
+
+      try {
+        const res = await fetch('../api/add_book.php', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          result.className = 'result success';
+          result.textContent = 'Book added successfully.';
+          form.reset();
+        } else {
+          result.className = 'result error';
+          result.textContent = data.error || 'Failed to add book';
+        }
+      } catch (err) {
+        result.className = 'result error';
+        result.textContent = 'Request failed: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

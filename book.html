@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details - The Book Nook</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/book-details.css">
+    <link rel="stylesheet" href="css/featured-books.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <script src="js/header.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <ion-icon name="book-outline"></ion-icon>
+                <span>The Book Nook</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#Home">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="index.html#Catagties">Categories</a>
+            </nav>
+        </div>
+        <div class="header-center">
+            <div class="search">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" placeholder="Search books, authors...">
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="icons">
+                <ion-icon name="moon-outline" class="dark-mode-icon"></ion-icon>
+                <ion-icon name="heart-outline" class="wishlist-icon"></ion-icon>
+                <a href="cart.html" class="cart-link">
+                    <div class="cart-container">
+                        <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+                        <span class="cart-badge">0</span>
+                    </div>
+                </a>
+                <a href="login.html" class="user-link">
+                    <ion-icon name="person-outline" class="user-icon"></ion-icon>
+                </a>
+            </div>
+            <div class="hamburger-menu">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </header>
+
+    <main class="product-page">
+        <div class="product-container">
+            <div class="product-image" id="product-image-container">
+                <div class="product-image-wrapper">
+                    <img id="main-book-image" src="assets/default-book.jpg" alt="Book Cover">
+                </div>
+            </div>
+
+            <div class="product-details">
+                <div class="bestseller-badge">Bestseller</div>
+                <h1 id="product-title">Loading...</h1>
+                <p class="author" id="product-author"></p>
+
+                <div class="rating-container">
+                    <div class="stars" id="product-stars">
+                        <ion-icon name="star"></ion-icon>
+                        <ion-icon name="star"></ion-icon>
+                        <ion-icon name="star"></ion-icon>
+                        <ion-icon name="star"></ion-icon>
+                        <ion-icon name="star-half"></ion-icon>
+                    </div>
+                    <span class="rating-text" id="product-rating-text">4.8 (5,032)</span>
+                </div>
+
+                <div class="price" id="product-price">0.00 birr</div>
+
+                <p class="short-description" id="product-short-desc">
+                    An easy & proven way to build good habits & break bad ones.
+                </p>
+
+                <div class="stock-status">
+                    <ion-icon name="checkmark-outline"></ion-icon>
+                    <span id="product-stock">In Stock (0 available)</span>
+                </div>
+
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button id="decrease">-</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button id="increase">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" id="add-to-cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        Add to Cart
+                    </button>
+                    <button class="icon-btn wishlist-btn">
+                        <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                    <button class="icon-btn share-btn">
+                        <ion-icon name="share-social-outline"></ion-icon>
+                    </button>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-item">
+                        <ion-icon name="airplane-outline"></ion-icon>
+                        <span>Free Shipping</span>
+                    </div>
+                    <div class="trust-item">
+                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+                        <span>Secure Payment</span>
+                    </div>
+                    <div class="trust-item">
+                        <ion-icon name="refresh-outline"></ion-icon>
+                        <span>Easy Returns</span>
+                    </div>
+                </div>
+
+                <div class="product-meta-list" id="product-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Pages:</span>
+                        <span class="meta-value">320</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Published:</span>
+                        <span class="meta-value">2018</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">ISBN:</span>
+                        <span class="meta-value" id="meta-isbn">N/A</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category:</span>
+                        <span class="meta-value" id="meta-category">N/A</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="product-tabs">
+            <div class="product-tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews (0)</button>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="description">
+                    <h3>Synopsis</h3>
+                    <div id="product-description-text"></div>
+                    <br>
+                    <h3>About the Author</h3>
+                    <p id="author-bio">Loading...</p>
+                </div>
+                <div class="tab-pane" id="reviews">
+                    <div class="reviews-layout">
+                        <div class="reviews-list">
+                            <h3>Customer Reviews</h3>
+                            <div class="reviews-items" id="reviews-items-container">
+                                <div class="no-reviews">
+                                    <p>No reviews yet. Be the first to review this book!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="write-review">
+                            <h3>Write a Review</h3>
+                            <form id="review-form">
+                                <div class="form-group">
+                                    <label>Your Rating</label>
+                                    <div class="star-rating" id="review-stars">
+                                        <ion-icon name="star-outline" data-value="1"></ion-icon>
+                                        <ion-icon name="star-outline" data-value="2"></ion-icon>
+                                        <ion-icon name="star-outline" data-value="3"></ion-icon>
+                                        <ion-icon name="star-outline" data-value="4"></ion-icon>
+                                        <ion-icon name="star-outline" data-value="5"></ion-icon>
+                                    </div>
+                                    <input type="hidden" id="rating-value" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="review-text">Your Review</label>
+                                    <textarea id="review-text" placeholder="Share your thoughts about this book..."
+                                        required></textarea>
+                                </div>
+                                <button type="submit" class="submit-review-btn">Submit Review</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recommendations">
+            <h2>You May Also Like</h2>
+            <div class="books-slider">
+                <div class="books-container" id="recommendations-container">
+                    <!-- Recommendations rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column brand">
+                <div class="brand-logo">
+                    <ion-icon name="book-outline"></ion-icon>The Book Nook
+                </div>
+                <p>Your cozy corner for discovering amazing books. We curate the best reads for every taste and
+                    every reader.</p>
+                <div class="contact-info">
+                    <p><ion-icon name="location-outline"></ion-icon>Addis Ababa, Ethiopia</p>
+                    <p><ion-icon name="call-outline"></ion-icon>+251-984-85-61-27</p>
+                    <p><ion-icon name="chatbubble-ellipses-outline"></ion-icon>huzeifaziyad@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-column quick-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="shop.html">Shop All Books</a></li>
+                    <li><a href="index.html#Bestsellers">Bestsellers</a></li>
+                    <li><a href="index.html#New-arrivals">New Arrivals</a></li>
+                    <li><a href="index.html#Featured">Featured Books</a></li>
+                    <li><a href="index.html#Catagties">Categories</a></li>
+                </ul>
+            </div>
+            <div class="footer-column customer-service">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="">FAQ</a></li>
+                    <li><a href="">Shipping Info</a></li>
+                    <li><a href="">Returns Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for updates and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button type="submit"><ion-icon name="paper-plane-outline"></ion-icon></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <hr>
+            <p>&copy; 2025 The Book Nook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        // Parse query params
+        function getQueryParams() {
+            const params = {};
+            location.search.substr(1).split('&').forEach(pair => {
+                if (!pair) return;
+                const [k, v] = pair.split('=');
+                params[decodeURIComponent(k)] = decodeURIComponent(v || '');
+            });
+            return params;
+        }
+
+        async function loadBook() {
+            const params = getQueryParams();
+            try {
+                const res = await fetch('api/get_books.php');
+                const books = await res.json();
+                let book = null;
+                if (params.id) {
+                    book = books.find(b => String(b.id) === String(params.id));
+                } else if (params.title) {
+                    const title = params.title.toLowerCase();
+                    book = books.find(b => (b.title || '').toLowerCase() === title);
+                }
+
+                if (!book) {
+                    document.getElementById('product-title').textContent = 'Book not found';
+                    return;
+                }
+
+                // Fill UI
+                document.getElementById('main-book-image').src = book.image || 'assets/default-book.jpg';
+                document.getElementById('product-title').textContent = book.title;
+                document.getElementById('product-author').textContent = 'by ' + (book.author || '');
+                document.getElementById('product-price').textContent = (book.price || '0.00') + ' birr';
+                document.getElementById('product-stock').textContent = `In Stock (${book.quantity || 0} available)`;
+                document.getElementById('meta-isbn').textContent = book.isbn || 'N/A';
+                document.getElementById('meta-category').textContent = book.category || 'N/A';
+                document.getElementById('product-description-text').textContent = book.description || 'No description available.';
+                document.getElementById('author-bio').textContent = (book.author || 'The author') + " is a renowned writer known for impactful storytelling and insightful perspectives. Their work has been widely acclaimed for its depth and clarity.";
+
+                // Rating Logic
+                let ratingVal = (typeof book.rating !== 'undefined' && book.rating !== null) ? parseFloat(book.rating) : 4.8;
+                let countVal = (book.id * 123 + 456) % 9000 + 1000; // Mock count
+                document.getElementById('product-rating-text').textContent = `${ratingVal.toFixed(1)} (${countVal})`;
+
+                let starsHtml = '';
+                const full = Math.floor(ratingVal);
+                const half = (ratingVal - full) >= 0.5 ? 1 : 0;
+                for (let i = 0; i < full; i++) starsHtml += '<ion-icon name="star"></ion-icon>';
+                if (half) starsHtml += '<ion-icon name="star-half"></ion-icon>';
+                for (let i = 0; i < (5 - full - half); i++) starsHtml += '<ion-icon name="star-outline"></ion-icon>';
+                document.getElementById('product-stars').innerHTML = starsHtml;
+
+                // Recommendations
+                renderRecommendations(books, book.category, book.id);
+
+                // Add to cart handler
+                const addToCartBtn = document.getElementById('add-to-cart');
+                addToCartBtn.addEventListener('click', async () => {
+                    const qty = parseInt(document.getElementById('quantity').value) || 1;
+                    const result = await window.addToCart(book.id, qty);
+                    if (result && result.success) {
+                        alert('Added to cart!');
+                    } else {
+                        alert('Failed to add to cart.');
+                    }
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('product-title').textContent = 'Failed to load book';
+            }
+        }
+
+        function renderRecommendations(allBooks, category, currentId) {
+            const container = document.getElementById('recommendations-container');
+            if (!container) return;
+
+            const related = allBooks.filter(b => b.category === category && b.id !== currentId).slice(0, 4);
+            // If not enough related, just take any
+            if (related.length < 4) {
+                const others = allBooks.filter(b => b.id !== currentId && !related.find(r => r.id === b.id)).slice(0, 4 - related.length);
+                related.push(...others);
+            }
+
+            container.innerHTML = '';
+            related.forEach(b => {
+                const div = document.createElement('div');
+                div.className = 'book';
+                div.innerHTML = `
+                    <div class="book-image-wrapper">
+                        <img src="${b.image || 'assets/default-book.jpg'}" alt="${b.title}">
+                        <div class="book-buttons">
+                            <button class="view-btn" onclick="window.location.href='book.html?id=${b.id}'"><ion-icon name="eye-outline"></ion-icon></button>
+                            <button class="like-btn"><ion-icon name="heart-outline"></ion-icon></button>
+                            <button class="cart-btn" onclick="addToCart(${b.id}, 1)"><ion-icon name="cart-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <div class="book-info">
+                        <h3>${b.title}</h3>
+                        <p class="author">${b.author}</p>
+                        <div class="price">${b.price} birr</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // UI Helpers
+        document.getElementById('increase').addEventListener('click', () => {
+            const q = document.getElementById('quantity');
+            q.value = parseInt(q.value || 1) + 1;
+        });
+        document.getElementById('decrease').addEventListener('click', () => {
+            const q = document.getElementById('quantity');
+            q.value = Math.max(1, parseInt(q.value || 1) - 1);
+        });
+
+        // Tabs logic
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Review Form Star Rating Logic
+        const starRating = document.getElementById('review-stars');
+        const ratingInput = document.getElementById('rating-value');
+        if (starRating) {
+            const stars = starRating.querySelectorAll('ion-icon');
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const val = parseInt(star.dataset.value);
+                    ratingInput.value = val;
+                    // Update visuals
+                    stars.forEach(s => {
+                        const sVal = parseInt(s.dataset.value);
+                        if (sVal <= val) {
+                            s.setAttribute('name', 'star');
+                            s.classList.add('active');
+                        } else {
+                            s.setAttribute('name', 'star-outline');
+                            s.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Review Form Submission Logic
+        let currentUserName = 'Guest User';
+
+        // Fetch session data in background
+        fetch('api/get_session.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.loggedIn && data.name) {
+                    currentUserName = data.name;
+                }
+            })
+            .catch(err => console.error('Session fetch failed:', err));
+
+        async function loadReviews(bookId) {
+            try {
+                const res = await fetch(`api/get_reviews.php?book_id=${bookId}`);
+                const reviews = await res.json();
+
+                const container = document.getElementById('reviews-items-container');
+                const reviewTabBtn = document.querySelector('.tab-btn[data-tab="reviews"]');
+
+                if (reviews.length === 0) {
+                    container.innerHTML = `<div class="no-reviews"><p>No reviews yet. Be the first to review this book!</p></div>`;
+                    reviewTabBtn.textContent = `Reviews (0)`;
+                    return;
+                }
+
+                reviewTabBtn.textContent = `Reviews (${reviews.length})`;
+                container.innerHTML = '';
+
+                reviews.forEach(review => {
+                    const reviewItem = document.createElement('div');
+                    reviewItem.className = 'review-item';
+
+                    let starsHtml = '';
+                    for (let i = 0; i < 5; i++) {
+                        starsHtml += `<ion-icon name="${i < review.rating ? 'star' : 'star-outline'}"></ion-icon>`;
+                    }
+
+                    const date = new Date(review.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                    reviewItem.innerHTML = `
+                        <div class="review-header">
+                            <span class="reviewer-name">${review.user_name}</span>
+                            <span class="review-date">${date}</span>
+                        </div>
+                        <div class="review-rating">
+                            ${starsHtml}
+                        </div>
+                        <p class="review-comment">${review.comment}</p>
+                    `;
+                    container.appendChild(reviewItem);
+                });
+            } catch (err) {
+                console.error('Failed to load reviews:', err);
+            }
+        }
+
+        const reviewForm = document.getElementById('review-form');
+        if (reviewForm) {
+            reviewForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const rating = parseInt(ratingInput.value);
+                const text = document.getElementById('review-text').value;
+
+                if (rating === 0) {
+                    alert('Please select a rating before submitting.');
+                    return;
+                }
+
+                // Simulate/Actual submission
+                const submitBtn = reviewForm.querySelector('.submit-review-btn');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                try {
+                    const response = await fetch('api/add_review.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            book_id: new URLSearchParams(window.location.search).get('id'),
+                            rating: rating,
+                            comment: text,
+                            user_name: currentUserName
+                        })
+                    });
+                    const result = await response.json();
+
+                    if (result.success) {
+                        alert(`Thank you, ${currentUserName}! Your review has been saved.`);
+                        // Reload reviews from server
+                        loadReviews(new URLSearchParams(window.location.search).get('id'));
+
+                        // Reset form
+                        reviewForm.reset();
+                        ratingInput.value = '0';
+                        starRating.querySelectorAll('ion-icon').forEach(s => { // Use starRating here
+                            s.setAttribute('name', 'star-outline');
+                            s.classList.remove('active');
+                        });
+                    } else {
+                        alert('Failed to save review: ' + (result.error || 'Unknown error'));
+                    }
+                } catch (err) {
+                    console.error('Submission failed:', err);
+                    alert('Submission failed. Please try again.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadBook);
+    </script>
+</body>
+
+</html>

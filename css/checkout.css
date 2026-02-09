@@ -1,0 +1,483 @@
+/* Checkout Page Styles */
+
+:root {
+    --bg-light: #fdfdfd;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --primary-gold: #d4af37;
+    --secondary-dark: #2c3136;
+    --text-muted: #888;
+    --input-bg: #f9f9f9;
+    --telebirr-blue: #00addc;
+    --paypal-gold: #ffc439;
+}
+
+.checkout-main {
+    padding: 120px 20px 60px;
+    background-color: var(--bg-light);
+    min-height: 80vh;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Stepper */
+.stepper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.step {
+    font-weight: 500;
+    color: #ccc;
+    font-size: 1.1rem;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.step.active {
+    color: var(--primary-gold);
+    font-weight: 600;
+}
+
+.step.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-gold);
+}
+
+/* Layout Grid */
+.checkout-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Shipping Section */
+.checkout-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f0f0f0;
+    margin-bottom: 30px;
+}
+
+.shipping-info h3 {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    color: var(--secondary-dark);
+}
+
+.payment-tabs-container h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: var(--secondary-dark);
+}
+
+/* Payment Section */
+.payment-section {
+    background: #fff;
+    padding: 0;
+}
+
+.payment-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: #fff;
+    border: 1px solid #eee;
+    font-weight: 600;
+    color: #444;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.tab-btn.active {
+    background: var(--secondary-dark);
+    color: #fff;
+    border-color: var(--secondary-dark);
+}
+
+/* Forms Container */
+.tab-content {
+    background: #fff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f0f0f0;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-pane h3 {
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    color: var(--secondary-dark);
+}
+
+/* Form Styling */
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-group input {
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    background: var(--input-bg);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.pay-btn {
+    margin-top: 10px;
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e1bc4d 0%, #d4af37 100%);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+.pay-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+    filter: brightness(1.05);
+}
+
+/* Specific Button Colors */
+.telebirr-btn {
+    background: var(--telebirr-blue);
+    box-shadow: 0 10px 20px rgba(0, 173, 220, 0.2);
+}
+
+.telebirr-btn:hover {
+    box-shadow: 0 15px 30px rgba(0, 173, 220, 0.3);
+}
+
+.paypal-btn {
+    background: var(--paypal-gold);
+    color: #2c2e2f;
+    box-shadow: 0 10px 20px rgba(255, 196, 57, 0.2);
+}
+
+.paypal-btn:hover {
+    box-shadow: 0 15px 30px rgba(255, 196, 57, 0.3);
+}
+
+/* Payment Info & Details */
+.payment-info {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.payment-info span {
+    font-weight: 600;
+    color: var(--secondary-dark);
+}
+
+.bank-details {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--primary-gold);
+}
+
+.bank-details p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.digital-wallet-header,
+.cash-header {
+    background: var(--telebirr-blue);
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.cash-header {
+    background: var(--secondary-dark);
+}
+
+/* Summary Section */
+.invoice-card {
+    background: var(--secondary-dark);
+    color: #fff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 100px;
+}
+
+.invoice-card h3 {
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+}
+
+.summary-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 20px 0;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.total-label {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+.total-amount {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .checkout-content {
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-card {
+        position: static;
+    }
+
+    .checkout-main {
+        padding-top: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-tabs {
+        justify-content: center;
+    }
+
+    .tab-btn {
+        flex: 1;
+        min-width: 140px;
+        text-align: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Receipt Section */
+.receipt-section {
+    max-width: 800px;
+    margin: 0 auto;
+    animation: fadeIn 0.6s ease;
+}
+
+.receipt-container {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+.receipt-header {
+    background: #4caf50;
+    /* Green from image */
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.receipt-header h2 {
+    margin: 0;
+    color: #fff !important;
+    font-size: 1.8rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.receipt-body {
+    padding: 40px;
+    text-align: center;
+}
+
+.congrats-text {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.congrats-text b,
+.congrats-text span {
+    font-weight: 700;
+    color: var(--secondary-dark);
+}
+
+.receipt-card {
+    background: #fdfdfd;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.receipt-row .label {
+    color: #666;
+    font-weight: 600;
+    min-width: 140px;
+}
+
+.receipt-row .value {
+    color: #333;
+    font-weight: 500;
+}
+
+.receipt-row.total .value {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.print-btn,
+.finish-btn {
+    padding: 12px 35px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+}
+
+.print-btn {
+    background: var(--primary-gold);
+    color: #fff;
+}
+
+.finish-btn {
+    background: var(--secondary-dark);
+    color: #fff;
+}
+
+.print-btn:hover,
+.finish-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+@media (max-width: 600px) {
+    .receipt-row {
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 15px;
+    }
+
+    .receipt-actions {
+        flex-direction: column;
+    }
+}

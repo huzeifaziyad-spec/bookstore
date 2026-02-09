@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Book Nook</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/featured-books.css">
+    <link rel="stylesheet" href="css/new-arrivals.css">
+    <link rel="stylesheet" href="css/bestsellers.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="js/header.js"></script>
+    <script src="js/shop.js"></script>
+</head>
+
+<body>
+    <div>
+        <header>
+            <div class="header-left">
+                <div class="logo">
+                    <ion-icon name="book-outline"></ion-icon>
+                    <span>The Book Nook</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#Home">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="#Catagties">Categories</a>
+                </nav>
+            </div>
+            <div class="header-center">
+                <div class="search">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search books, authors...">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="icons">
+                    <ion-icon name="moon-outline" class="dark-mode-icon"></ion-icon>
+                    <ion-icon name="heart-outline" class="wishlist-icon"></ion-icon>
+                    <a href="cart.html" class="cart-link">
+                        <div class="cart-container">
+                            <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+                            <span class="cart-badge">0</span>
+                        </div>
+                    </a>
+                    <a href="login.html" class="user-link">
+                        <ion-icon name="person-outline" class="user-icon"></ion-icon>
+                    </a>
+                </div>
+                <div class="hamburger-menu">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+            </div>
+        </header>
+        <div class="mobile-menu">
+            <div class="mobile-search">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" placeholder="Search books, authors...">
+            </div>
+            <a href="#Home">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="#Catagties">Categories</a>
+            <a href="login.html">Login</a>
+        </div>
+
+        <main>
+
+            <section class="hero" id="Home">
+                <div class="hero-left">
+                    <div class="promo-badge">
+                        <ion-icon name="sparkles-outline"></ion-icon>
+                        Free shipping on orders over 35 birr
+                    </div>
+                    <h1>Discover Your Next <span>Great Read</span></h1>
+                    <p>Step into a world of stories. From bestselling novels to hidden gems, find the perfect book that
+                        speaks to your soul.</p>
+                    <div class="cta-buttons">
+                        <a href="shop.html" class="Browse-Collection">Browse Collection <ion-icon
+                                name="arrow-forward-outline"></ion-icon></a>
+                        <button class="Explore-Categories" onclick="window.location.href='#Catagties'"><ion-icon
+                                name="book-outline"></ion-icon>Explore
+                            Categories</button>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="card-stack">
+                        <div class="card back"></div>
+                        <div class="card middle"></div>
+                        <div class="card front" onclick="window.location.href='book.html?id=6'">
+                            <img src="assets/1770148120_41XMgfkKnAL.webp" alt="The Secret Letter of the monk">
+                        </div>
+                        <div class="badge discount">CHEAPEST</div>
+                    </div>
+                </div>
+
+                <div class="numbers">
+                    <div class="number-item">
+                        <p class="number-value">10k+</p>
+                        <p class="number-label" style="font-size: 15px;">Total users</p>
+                    </div>
+                    <div class="number-item">
+                        <p class="number-value">5k+</p>
+                        <p class="number-label" style="font-size: 15px;">Numbers of books</p>
+                    </div>
+                    <div class="number-item">
+                        <p class="number-value">4.9<ion-icon name="star-outline"></ion-icon></p>
+                        <p class="number-label" style="font-size: 15px;">Rating</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="Featured-Books" id="Featured">
+                <div class="section-header">
+                    <div>
+                        <h2>Featured Books</h2>
+                        <p>Handpicked for your reading pleasure</p>
+                    </div>
+                    <div class="slider-nav">
+                        <button class="nav-prev"><ion-icon name="chevron-back-outline"></ion-icon></button>
+                        <button class="nav-next"><ion-icon name="chevron-forward-outline"></ion-icon></button>
+                    </div>
+                </div>
+                <div class="books-slider">
+                    <div class="books-container" id="featured-container">
+                        <!-- Featured books will be rendered here by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="Catagties" id="Catagties">
+                <h2>Browse by Category</h2>
+                <p>Find your perfect read</p>
+                <div class="categories-grid">
+                    <a href="shop.html?category=Fiction" class="category-card">
+                        <div class="icon-container">
+                            <ion-icon name="book-outline"></ion-icon>
+                        </div>
+                        <h3>Fiction</h3>
+                    </a>
+                    <a href="shop.html?category=Biography" class="category-card">
+                        <div class="icon-container">
+                            <ion-icon name="school-outline"></ion-icon>
+                        </div>
+                        <h3>Biography</h3>
+                    </a>
+                    <a href="shop.html?category=Romance" class="category-card">
+                        <div class="icon-container">
+                            <ion-icon name="heart-outline"></ion-icon>
+                        </div>
+                        <h3>Romance</h3>
+                    </a>
+                    <a href="shop.html?category=Non-Fiction" class="category-card">
+                        <div class="icon-container">
+                            <ion-icon name="flash-outline"></ion-icon>
+                        </div>
+                        <h3>Non-Fiction</h3>
+                    </a>
+                    <a href="shop.html?category=Sci-Fi %26 Fantasy" class="category-card">
+                        <div class="icon-container">
+                            <ion-icon name="planet-outline"></ion-icon>
+                        </div>
+                        <h3>Sci-Fi & Fantasy</h3>
+                    </a>
+                    <a href="shop.html?category=Business" class="category-card">
+                        <div class="icon-container">
+                            <ion-icon name="business-outline"></ion-icon>
+                        </div>
+                        <h3>Business</h3>
+                    </a>
+                </div>
+            </section>
+
+
+            <section class="New-arrivals" id="New-arrivals">
+                <div class="section-header">
+                    <div>
+                        <h2>Latest & New</h2>
+                        <p>Discover our newest additions to the collection</p>
+                    </div>
+                    <a href="shop.html" class="view-all">View All <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                </div>
+                <div class="new-arrivals-grid" id="newarrivals-container">
+                    <!-- New arrivals will be rendered here by JS (admin-added books) -->
+                </div>
+            </section>
+
+
+            <section class="Bestsellers" id="Bestsellers">
+                <div class="section-header">
+                    <div>
+                        <h2>Bestsellers</h2>
+                        <p>Most loved books by our community</p>
+                    </div>
+                    <a href="shop.html" class="view-all">View All <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                </div>
+                <div class="bestsellers-grid" id="bestsellers-container">
+                    <!-- Bestsellers will be rendered here by JS -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column brand">
+                    <div class="brand-logo">
+                        <ion-icon name="book-outline"></ion-icon>The Book Nook
+                    </div>
+                    <p>Your cozy corner for discovering amazing books. We curate the best reads for every taste and
+                        every reader.</p>
+                    <div class="contact-info">
+                        <p><ion-icon name="location-outline"></ion-icon>Addis Ababa, Ethiopia</p>
+                        <p><ion-icon name="call-outline"></ion-icon>+251-984-85-61-27</p>
+                        <p><ion-icon name="chatbubble-ellipses-outline"></ion-icon>huzeifaziyad@gmail.com</p>
+                    </div>
+                </div>
+                <div class="footer-column quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop All Books</a></li>
+                        <li><a href="#Bestsellers">Bestsellers</a></li>
+                        <li><a href="#New-arrivals">New Arrivals</a></li>
+                        <li><a href="#Featured">Featured Books</a></li>
+                        <li><a href="#Catagties">Categories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column customer-service">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="">FAQ</a></li>
+                        <li><a href="">Shipping Info</a></li>
+                        <li><a href="">Returns Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><ion-icon name="paper-plane-outline"></ion-icon></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <hr>
+                <p>&copy; 2025 The Book Nook. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+
+
+
+    <script>
+        // Dynamically load featured, new arrivals and bestsellers
+        async function renderSection(type, limit, containerId) {
+            try {
+                const res = await fetch('api/get_books.php?type=' + encodeURIComponent(type) + '&limit=' + (limit || 0));
+                let books = await res.json();
+                // normalize API response: some servers/clients may wrap arrays
+                if (!Array.isArray(books)) {
+                    if (books && Array.isArray(books.value)) books = books.value;
+                    else if (books && Array.isArray(books.data)) books = books.data;
+                    else books = Array.isArray(books) ? books : [];
+                }
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                container.innerHTML = '';
+                books.forEach(b => {
+                    const div = document.createElement('div');
+                    div.className = 'book';
+
+                    // build star icons if rating is provided by backend
+                    let ratingVal = (typeof b.rating !== 'undefined' && b.rating !== null) ? parseFloat(b.rating) : null;
+                    let starsHtml = '';
+                    if (ratingVal !== null && !isNaN(ratingVal)) {
+                        const full = Math.floor(ratingVal);
+                        const half = (ratingVal - full) >= 0.5 ? 1 : 0;
+                        const empty = 5 - full - half;
+                        for (let i = 0; i < full; i++) starsHtml += '<ion-icon name="star"></ion-icon>';
+                        if (half) starsHtml += '<ion-icon name="star-half"></ion-icon>';
+                        for (let i = 0; i < empty; i++) starsHtml += '<ion-icon name="star-outline"></ion-icon>';
+                    }
+
+                    // build high-fidelity card structure
+                    let bgClass = '';
+                    if (type === 'featured') {
+                        const colors = ['bg-yellow', 'bg-dark', ''];
+                        bgClass = colors[books.indexOf(b) % colors.length];
+                    }
+                    div.className = `book ${bgClass}`;
+
+                    div.innerHTML = `
+                    <div class="book-image-wrapper">
+                        ${type === 'featured' && books.indexOf(b) === 0 ? '<div class="book-badges"><span class="tag tag-new">New</span></div>' : ''}
+                        ${type === 'featured' && books.indexOf(b) === 3 ? '<div class="book-badges"><span class="tag tag-sale">Sale</span></div>' : ''}
+                        <img src="${b.image || 'assets/milk-and-honey.jpg'}" alt="${b.title}">
+                        <div class="book-buttons">
+                            <button class="view-btn" onclick="window.location.href='book.html?id=${b.id}'"><ion-icon name="eye-outline"></ion-icon></button>
+                            <button class="like-btn"><ion-icon name="heart-outline"></ion-icon></button>
+                            <button class="cart-btn" onclick="if(window.addToCart) window.addToCart(${b.id}, 1)"><ion-icon name="cart-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <div class="book-info">
+                        <h3>${b.title}</h3>
+                        <p class="author">${b.author}</p>
+                        <div class="rating">
+                            <div class="stars">${starsHtml}</div>
+                            <span class="rating-text">(${ratingVal !== null && !isNaN(ratingVal) ? ratingVal.toFixed(1) : 'No rating'})</span>
+                        </div>
+                        <div class="price">${b.price} birr</div>
+                    </div>
+                `;
+                    container.appendChild(div);
+                });
+
+                // Add Navigation Logic for Featured Section
+                if (type === 'featured') {
+                    const slider = container.closest('.books-slider');
+                    const section = slider.closest('.Featured-Books');
+                    const prevBtn = section.querySelector('.nav-prev');
+                    const nextBtn = section.querySelector('.nav-next');
+
+                    if (prevBtn && nextBtn) {
+                        nextBtn.onclick = () => slider.scrollBy({ left: 310, behavior: 'smooth' });
+                        prevBtn.onclick = () => slider.scrollBy({ left: -310, behavior: 'smooth' });
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to render', type, e);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderSection('featured', 5, 'featured-container');
+            renderSection('newarrival', 4, 'newarrivals-container');
+            renderSection('bestseller', 4, 'bestsellers-container');
+        });
+    </script>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

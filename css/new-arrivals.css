@@ -1,0 +1,43 @@
+/* New Arrivals Section */
+.New-arrivals {
+  background-color: #FAF7F2;
+  padding: 80px 40px;
+}
+
+.new-arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Card overrides for grid sections if needed */
+.New-arrivals .book {
+  flex: none;
+  /* Reset flex from slider version */
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .new-arrivals-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .New-arrivals {
+    padding: 60px 20px;
+  }
+
+  .new-arrivals-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .new-arrivals-grid {
+    grid-template-columns: 1fr;
+  }
+}

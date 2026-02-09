@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - The Book Nook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <script src="js/header.js"></script>
+    <script src="js/cart.js"></script>
+</head>
+
+<body>
+    <div>
+        <header>
+            <div class="header-left">
+                <div class="logo">
+                    <ion-icon name="book-outline"></ion-icon>
+                    <span>The Book Nook</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html#Home">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="index.html#Catagties">Categories</a>
+                </nav>
+            </div>
+            <div class="header-center">
+                <div class="search">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search books, authors...">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="icons">
+                    <ion-icon name="moon-outline" class="dark-mode-icon"></ion-icon>
+                    <ion-icon name="heart-outline" class="wishlist-icon"></ion-icon>
+                    <a href="cart.html" class="cart-link">
+                        <div class="cart-container">
+                            <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+                            <span class="cart-badge">0</span>
+                        </div>
+                    </a>
+                    <a href="login.html" class="user-link">
+                        <ion-icon name="person-outline" class="user-icon"></ion-icon>
+                    </a>
+                </div>
+                <div class="hamburger-menu">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+            </div>
+        </header>
+        <div class="mobile-menu">
+            <div class="mobile-search">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" placeholder="Search books, authors...">
+            </div>
+            <a href="index.html#Home">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="index.html#Catagties">Categories</a>
+            <a href="login.html">Login</a>
+        </div>
+
+        <main>
+            <section class="cart-section">
+                <div class="cart-container">
+                    <h1>Your Shopping Cart</h1>
+
+                    <div class="cart-content">
+                        <div class="cart-items" id="cart-items">
+                            <!-- Cart items will be dynamically added here -->
+                            <div class="empty-cart">
+                                <ion-icon name="cart-outline"></ion-icon>
+                                <h2>Your cart is empty</h2>
+                                <p>Looks like you haven't added any books to your cart yet.</p>
+                                <a href="shop.html" class="shop-now-btn">Start Shopping</a>
+                            </div>
+                        </div>
+
+                        <div class="cart-summary" id="cart-summary" style="display: none;">
+                            <div class="summary-content">
+                                <h3>Order Summary</h3>
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="subtotal">0.00 birr</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping</span>
+                                    <span id="shipping">Free</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <span id="total">0.00 birr</span>
+                                </div>
+                                <a href="checkout.html" class="checkout-btn" id="checkout-btn">
+                                    Proceed to Checkout
+                                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </a>
+                                <a href="shop.html" class="continue-shopping">Continue Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column brand">
+                    <div class="brand-logo">
+                        <ion-icon name="book-outline"></ion-icon>The Book Nook
+                    </div>
+                    <p>Your cozy corner for discovering amazing books. We curate the best reads for every taste and
+                        every reader.</p>
+                    <div class="contact-info">
+                        <p><ion-icon name="location-outline"></ion-icon>Addis Ababa, Ethiopia</p>
+                        <p><ion-icon name="call-outline"></ion-icon>+251-984-85-61-27</p>
+                        <p><ion-icon name="chatbubble-ellipses-outline"></ion-icon>huzeifaziyad@gmail.com</p>
+                    </div>
+                </div>
+                <div class="footer-column quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop All Books</a></li>
+                        <li><a href="index.html#Bestsellers">Bestsellers</a></li>
+                        <li><a href="index.html#New-arrivals">New Arrivals</a></li>
+                        <li><a href="index.html#Featured">Featured Books</a></li>
+                        <li><a href="index.html#Catagties">Categories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column customer-service">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="">FAQ</a></li>
+                        <li><a href="">Shipping Info</a></li>
+                        <li><a href="">Returns Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><ion-icon name="paper-plane-outline"></ion-icon></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <hr>
+                <p>&copy; 2025 The Book Nook. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

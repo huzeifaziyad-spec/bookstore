@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Books - The Book Nook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/header.js"></script>
+    <script src="js/shop.js" defer></script>
+</head>
+
+<body>
+    <div>
+        <header>
+            <div class="header-left">
+                <div class="logo">
+                    <ion-icon name="book-outline"></ion-icon>
+                    <span>The Book Nook</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html#Home">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="index.html#Catagties">Categories</a>
+                </nav>
+            </div>
+            <div class="header-center">
+                <div class="search">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search books, authors...">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="icons">
+                    <ion-icon name="moon-outline" class="dark-mode-icon"></ion-icon>
+                    <ion-icon name="heart-outline" class="wishlist-icon"></ion-icon>
+                    <a href="cart.html" class="cart-link">
+                        <div class="cart-container">
+                            <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+                            <span class="cart-badge">0</span>
+                        </div>
+                    </a>
+                    <a href="login.html" class="user-link">
+                        <ion-icon name="person-outline" class="user-icon"></ion-icon>
+                    </a>
+                </div>
+                <div class="hamburger-menu">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+            </div>
+        </header>
+        <div class="mobile-menu">
+            <div class="mobile-search">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" placeholder="Search books, authors...">
+            </div>
+            <a href="index.html#Home">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="index.html#Catagties">Categories</a>
+            <a href="login.html">Login</a>
+        </div>
+
+        <main class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Shop All Books</h1>
+                    <p class="subtitle">12 books found</p>
+                </div>
+                <div class="header-controls">
+                    <button id="filter-toggle-btn" class="filter-toggle-btn">
+                        <i class="fa-solid fa-sliders"></i> Filters
+                    </button>
+                    <div class="sort-wrapper">
+                        <span>Sort by:</span>
+                        <select class="sort-select">
+                            <option>Most Popular</option>
+                            <option>Price: Low to High</option>
+                            <option>Newest</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="filter-section">
+                        <h3>Filters</h3>
+                        <div class="filter-group">
+                            <label>Search</label>
+                            <div class="filter-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="filter-search" placeholder="Title or author...">
+                            </div>
+                        </div>
+
+                        <div class="filter-group" id="category-group">
+                            <label>Category</label>
+                            <button class="category-btn active">All Categories</button>
+                            <!-- Categories are dynamically loaded here -->
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Price Range</label>
+                            <div class="price-inputs">
+                                <input type="number" placeholder="0">
+                                <span>to</span>
+                                <input type="number" placeholder="50">
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Minimum Rating</label>
+                            <button class="rating-btn active">All ratings</button>
+                            <button class="rating-btn"> <span class="stars">★☆☆☆☆</span> & up</button>
+                            <button class="rating-btn"> <span class="stars">★★☆☆☆</span> & up</button>
+                            <button class="rating-btn"> <span class="stars">★★★☆☆</span> & up</button>
+                            <button class="rating-btn"> <span class="stars">★★★★☆</span> & up</button>
+                        </div>
+
+                        <button id="apply-filters" class="primary-btn"
+                            style="width: 100%; margin-top: 1rem; padding: 0.8rem; background-color: var(--accent-color); color: white; border-radius: 8px;">Apply
+                            Filters</button>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <section class="book-grid">
+                    <!-- Loading state or empty initially, JS will populate -->
+                    <p style="grid-column: 1/-1; text-align: center; color: #666;">Loading books...</p>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column brand">
+                    <div class="brand-logo">
+                        <ion-icon name="book-outline"></ion-icon>The Book Nook
+                    </div>
+                    <p>Your cozy corner for discovering amazing books. We curate the best reads for every taste and
+                        every reader.</p>
+                    <div class="contact-info">
+                        <p><ion-icon name="location-outline"></ion-icon>Addis Ababa, Ethiopia</p>
+                        <p><ion-icon name="call-outline"></ion-icon>+251-984-85-61-27</p>
+                        <p><ion-icon name="chatbubble-ellipses-outline"></ion-icon>huzeifaziyad@gmail.com</p>
+                    </div>
+                </div>
+                <div class="footer-column quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop All Books</a></li>
+                        <li><a href="index.html#Bestsellers">Bestsellers</a></li>
+                        <li><a href="index.html#New-arrivals">New Arrivals</a></li>
+                        <li><a href="index.html#Featured">Featured Books</a></li>
+                        <li><a href="index.html#Catagties">Categories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column customer-service">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="">FAQ</a></li>
+                        <li><a href="">Shipping Info</a></li>
+                        <li><a href="">Returns Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><ion-icon name="paper-plane-outline"></ion-icon></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <hr>
+                <p>&copy; 2025 The Book Nook. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

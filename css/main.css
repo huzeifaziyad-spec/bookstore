@@ -1,0 +1,673 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  padding-top: 30px;
+  /* Reduced from 80px to match header height better */
+}
+
+/* Global Styles */
+body {
+  background: #F5F1E8;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+  font-family: sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Hero Section */
+#Home {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  padding: 100px 80px 60px 40px;
+  /* Increased top padding to move content down while background stays at top, reduced bottom padding */
+  min-height: 90vh;
+  align-items: center;
+  background-color: #F8F5F0;
+  background-image: url("../assets/IMAGE2.png");
+  background-size: cover;
+  background-position: center top;
+  animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-left {
+  max-width: 650px;
+}
+
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fbf6e8;
+  color: #2c1810;
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid #f2e1b8;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 24px;
+}
+
+.promo-badge ion-icon {
+  color: #d48c2e;
+  font-size: 1.2rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.8rem;
+  line-height: 1.1;
+  color: #2c1810;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+h1 span {
+  color: #bc7c2a;
+}
+
+.hero-left p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #5c544c;
+  margin-bottom: 40px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.Browse-Collection {
+  background: #e1a51c;
+  color: #1a150e;
+  font-family: 'Inter', sans-serif;
+  padding: 16px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 14px rgba(225, 165, 28, 0.2);
+}
+
+.Browse-Collection ion-icon {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.Browse-Collection:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(225, 165, 28, 0.35);
+}
+
+.Browse-Collection:hover ion-icon {
+  transform: translateX(4px);
+}
+
+.Explore-Categories {
+  background: #fff;
+  color: #2c1810;
+  font-family: 'Inter', sans-serif;
+  border: 1px solid #e2ddd3;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.Explore-Categories:hover {
+  background: #fafafa;
+  border-color: #2c1810;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.card-stack {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  /* center the stack so cards can fan out from the same origin */
+  position: relative;
+  width: 100px;
+  height: 400px;
+  display: block;
+  margin: 0 auto;
+  will-change: transform;
+}
+
+@keyframes float {
+
+  /* small smooth float using 3D transforms for GPU compositing */
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.card {
+  position: absolute;
+  width: 250px;
+  height: 350px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  /* Limit transitions to transform and box-shadow for performance */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  /* position all cards from the bottom center of the stack */
+  left: 50%;
+  bottom: 20px;
+  transform-origin: bottom center;
+}
+
+.card.back {
+  /* left card: behind, tilted left and shifted left */
+  background: linear-gradient(120deg, #8b4513, #a0522d);
+  z-index: 1;
+  /* move left by ~140px and a bit lower than middle */
+  transform: translate3d(-140px, 10px, 0) rotate(-10deg) scale(0.95);
+  animation: none;
+}
+
+/* removed cardSlideIn keyframes usage so per-card transforms remain final */
+
+.card.middle {
+  /* middle (top) card: centered and raised slightly */
+  background: linear-gradient(135deg, #daa520, #f4c430);
+  z-index: 2;
+  /* center the middle card horizontally (translateX(-50%)) and raise it */
+  transform: translate3d(-50%, -10px, 0) rotate(0deg) scale(1);
+  animation: none;
+}
+
+.card.front {
+  /* right card: behind, tilted right and shifted right */
+  background: #fff;
+  z-index: 3;
+  overflow: hidden;
+  transform: translate3d(-100px, -10px, 0) rotate(15deg) scale(1);
+  animation: none;
+  cursor: pointer;
+}
+
+/* Hover animations removed — cards remain static */
+
+.card.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+/* image hover effect removed */
+
+.badge {
+  position: absolute;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: bold;
+  z-index: 4;
+  animation: badgeBounce 0.8s ease-out 2s both;
+}
+
+@keyframes badgeBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.badge.bestseller {
+  top: 20px;
+  left: 20px;
+  background: #daa520;
+  color: #8b4513;
+}
+
+.badge.discount {
+  top: 20px;
+  right: 20px;
+  background: #daa520;
+  color: #8b4513;
+}
+
+/* Numbers Section */
+.numbers {
+  display: flex;
+  gap: 70px;
+  align-items: center;
+  animation: fadeInUp 1s ease-out 1.8s both;
+}
+
+.numbers p {
+  /* fallback for any direct p inside numbers */
+  font-family: serif;
+  font-size: 2.5em;
+  color: #8b4513;
+  position: relative;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.numbers p:hover {
+  transform: scale(1.05);
+  color: #daa520;
+}
+
+.numbers p:nth-child(1) {
+  animation: countUp 2s ease-out 2.2s both;
+}
+
+.numbers p:nth-child(2) {
+  animation: countUp 2s ease-out 2.4s both;
+}
+
+.numbers p:nth-child(3) {
+  animation: countUp 2s ease-out 2.6s both;
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.numbers span {
+  font-size: 1.2em;
+  color: #daa520;
+  transition: color 0.3s ease;
+}
+
+.numbers p:hover span {
+  color: #f4c430;
+}
+
+/* New number item layout */
+.number-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.number-item ion-icon {
+  font-size: 20px;
+  color: #daa520;
+  transition: color 0.3s ease;
+}
+
+.number-value {
+  font-family: serif;
+  font-size: 2.5em;
+  color: #8b4513;
+  margin: 0;
+}
+
+
+/* Categories Section */
+.Catagties {
+  background: #faf0e6;
+  /* warm beige */
+  padding: 60px 20px;
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+.Catagties h2 {
+  font-family: serif;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  color: #8b4513;
+  /* dark brown */
+  animation: slideInUp 1s ease-out 0.3s both;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Catagties>p {
+  font-family: sans-serif;
+  font-size: 1.1em;
+  color: #a0522d;
+  /* muted brown */
+  margin-bottom: 40px;
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+@media (max-width: 768px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.category-card {
+  background: #fffff0;
+  /* ivory */
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 30px 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.category-card:hover::before {
+  left: 100%;
+}
+
+.category-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.category-card:nth-child(1) {
+  animation: slideInLeft 0.8s ease-out 1.2s both;
+}
+
+.category-card:nth-child(2) {
+  animation: fadeInUp 0.8s ease-out 1.4s both;
+}
+
+.category-card:nth-child(3) {
+  animation: slideInRight 0.8s ease-out 1.6s both;
+}
+
+.icon-container {
+  width: 80px;
+  height: 80px;
+  background: #f5f5dc;
+  /* light beige */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .icon-container {
+  transform: scale(1.1);
+  background: #daa520;
+}
+
+.icon-container ion-icon {
+  font-size: 2.5em;
+  color: #8b4513;
+  /* dark brown */
+  transition: color 0.3s ease;
+}
+
+.category-card:hover .icon-container ion-icon {
+  color: white;
+}
+
+.category-card h3 {
+  font-family: serif;
+  font-size: 1.3em;
+  color: #8b4513;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.category-card:hover h3 {
+  color: #daa520;
+}
+
+/* Shared Styles */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-family: serif;
+  font-size: 2.5em;
+  color: #8b4513;
+  margin: 0;
+}
+
+.view-all {
+  font-family: sans-serif;
+  font-size: 1.1em;
+  color: #8b4513;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s;
+}
+
+.view-all:hover {
+  color: #daa520;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  #Home {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .cta-buttons {
+    justify-content: center;
+  }
+
+  header {
+    padding: 15px 20px;
+  }
+
+  .header-left {
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .header-center {
+    margin: 0 20px;
+  }
+
+  .numbers {
+    gap: 25px;
+  }
+
+  .numbers p {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 768px) {
+  #Home {
+    padding: 60px 20px;
+  }
+
+  h1 {
+    font-size: 2.5em;
+  }
+
+  .hero-left p {
+    font-size: 1em;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .numbers {
+    gap: 8px;
+  }
+
+  .hero-right {
+    display: none;
+  }
+}
+
+/* Loading Animation */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(245, 241, 232, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease-out 2s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #E8E3D8;
+  border-top: 4px solid #daa520;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin-left: 20px;
+  font-family: serif;
+  font-size: 1.2em;
+  color: #8b4513;
+  animation: pulse 1.5s ease-in-out infinite;
+}

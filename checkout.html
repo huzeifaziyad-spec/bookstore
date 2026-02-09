@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - The Book Nook</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <script src="js/header.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo">
+                <ion-icon name="book-outline"></ion-icon>
+                <span>The Book Nook</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#Home">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="index.html#Catagties">Categories</a>
+            </nav>
+        </div>
+        <div class="header-center">
+            <div class="search">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" placeholder="Search books, authors...">
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="icons">
+                <ion-icon name="moon-outline" class="dark-mode-icon"></ion-icon>
+                <ion-icon name="heart-outline" class="wishlist-icon"></ion-icon>
+                <a href="cart.html" class="cart-link">
+                    <div class="cart-container">
+                        <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+                        <span class="cart-badge">0</span>
+                    </div>
+                </a>
+                <a href="login.html" class="user-link">
+                    <ion-icon name="person-outline" class="user-icon"></ion-icon>
+                </a>
+            </div>
+            <div class="hamburger-menu">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-main">
+        <div class="checkout-container">
+            <!-- Stepper -->
+            <div class="stepper">
+                <div class="step" id="step-1">1. Amount</div>
+                <div class="step active" id="step-2">2. Payment</div>
+                <div class="step" id="step-3">3. Receipt</div>
+            </div>
+
+            <div class="checkout-content">
+                <!-- Shipping & Payment Section -->
+                <div class="payment-section">
+                    <div class="checkout-card shipping-info">
+                        <h3>Shipping Information</h3>
+                        <div class="checkout-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="shipping-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" placeholder="+251 ..." required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Delivery Address</label>
+                                <input type="text" placeholder="Bole, Addis Ababa, Ethiopia" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-tabs-container">
+                        <h3>Payment Method</h3>
+                        <div class="payment-tabs">
+                            <button class="tab-btn active" data-tab="card">Credit Card</button>
+                            <button class="tab-btn" data-tab="telebirr">Telebirr</button>
+                            <button class="tab-btn" data-tab="paypal">PayPal</button>
+                            <button class="tab-btn" data-tab="bank">Bank Transfer</button>
+                            <button class="tab-btn" data-tab="cash">Cash</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="payment-forms">
+                        <!-- Credit Card Form -->
+                        <div class="tab-pane active" id="card">
+                            <h3>Secure Card Payment</h3>
+                            <form class="checkout-form">
+                                <div class="form-group">
+                                    <label>Cardholder Name</label>
+                                    <input type="text" id="card-name" placeholder="Full Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Card Number</label>
+                                    <input type="text" placeholder="0000 0000 0000 0000" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Expiry</label>
+                                        <input type="text" placeholder="MM/YY" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="password" placeholder="***" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="pay-btn">Pay Securely</button>
+                            </form>
+                        </div>
+
+                        <!-- Telebirr Form -->
+                        <div class="tab-pane" id="telebirr">
+                            <div class="digital-wallet-header">Telebirr Digital Wallet</div>
+                            <form class="checkout-form">
+                                <div class="form-group">
+                                    <label>Mobile Number</label>
+                                    <input type="text" placeholder="09XXXXXXXX" required>
+                                </div>
+                                <button type="submit" class="pay-btn telebirr-btn">Confirm Push Request</button>
+                            </form>
+                        </div>
+
+                        <!-- PayPal Form -->
+                        <div class="tab-pane" id="paypal">
+                            <h3>PayPal Transfer</h3>
+                            <p class="payment-info">Send funds to: <span>payments@booknook.com</span></p>
+                            <form class="checkout-form">
+                                <div class="form-group">
+                                    <label>PayPal Transaction ID</label>
+                                    <input type="text" placeholder="Enter Transaction ID" required>
+                                </div>
+                                <button type="submit" class="pay-btn paypal-btn">Verify PayPal Payment</button>
+                            </form>
+                        </div>
+
+                        <!-- Bank Transfer Form -->
+                        <div class="tab-pane" id="bank">
+                            <h3>Bank Transfer (CBE / BOA)</h3>
+                            <div class="bank-details">
+                                <p><strong>Bank:</strong> Commercial Bank of Ethiopia (CBE)</p>
+                                <p><strong>Account:</strong> The Book Nook Store</p>
+                                <p><strong>Account No:</strong> 1000473733602</p>
+                            </div>
+                            <form class="checkout-form">
+                                <div class="form-group">
+                                    <label>Transaction Reference / FT Number</label>
+                                    <input type="text" placeholder="e.g. FT23098X..." required>
+                                </div>
+                                <button type="submit" class="pay-btn bank-btn">Confirm Bank Transfer</button>
+                            </form>
+                        </div>
+
+                        <!-- Cash Form -->
+                        <div class="tab-pane" id="cash">
+                            <div class="cash-header">Pay at Our Store</div>
+                            <p class="payment-info">Please visit our bookstore in person to complete your payment.</p>
+                            <form class="checkout-form">
+                                <button type="submit" class="pay-btn cash-btn">Confirm & Get Order ID</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-section" id="summary-view">
+                    <div class="invoice-card">
+                        <h3>Invoice Summary</h3>
+                        <div class="summary-divider"></div>
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">0.00 birr</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>VAT (10%)</span>
+                            <span id="summary-vat">0.00 birr</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-total">
+                            <span class="total-label">Total Payable</span>
+                            <span class="total-amount" id="summary-total">0.00 birr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Receipt Section (Success) -->
+            <div class="receipt-section" id="receipt-view" style="display: none;">
+                <div class="receipt-container">
+                    <div class="receipt-header">
+                        <h2>Payment Confirmed</h2>
+                    </div>
+                    <div class="receipt-body">
+                        <p class="congrats-text">Thank you for your purchase from The Book Nook, <span
+                                id="receipt-customer-name">Customer</span>!</p>
+                        <div class="receipt-card">
+                            <div class="receipt-row">
+                                <span class="label">Customer:</span>
+                                <span class="value" id="res-name">Masteval Getu</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span class="label">Order:</span>
+                                <span class="value" id="res-order">Book Collection</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span class="label">Method:</span>
+                                <span class="value" id="res-method">Credit Card</span>
+                            </div>
+                            <div class="receipt-row total">
+                                <span class="label">Total Paid:</span>
+                                <span class="value" id="res-total">0.00 birr</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span class="label">Transaction Ref:</span>
+                                <span class="value" id="res-ref">BN-943031</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span class="label">Date:</span>
+                                <span class="value" id="res-date">26 December 2025 at 20:39</span>
+                            </div>
+                        </div>
+                        <div class="receipt-actions">
+                            <button class="print-btn" onclick="window.print()">Print Receipt</button>
+                            <a href="index.html" class="finish-btn">Finish</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column brand">
+                <div class="brand-logo">
+                    <ion-icon name="book-outline"></ion-icon>The Book Nook
+                </div>
+                <p>Your cozy corner for discovering amazing books. We curate the best reads for every taste and every
+                    reader.</p>
+            </div>
+            <div class="footer-column quick-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="shop.html">Shop All Books</a></li>
+                    <li><a href="index.html#Bestsellers">Bestsellers</a></li>
+                    <li><a href="index.html#New-arrivals">New Arrivals</a></li>
+                    <li><a href="index.html#Featured">Featured Books</a></li>
+                    <li><a href="index.html#Catagties">Categories</a></li>
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </div>
+            <div class="footer-column customer-service">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-column newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button type="submit"><ion-icon name="paper-plane-outline"></ion-icon></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <hr>
+            <p>&copy; 2026 The Book Nook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>
